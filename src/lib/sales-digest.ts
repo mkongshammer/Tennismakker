@@ -136,6 +136,14 @@ export async function runDailySalesDigest(now = new Date(), force = false) {
   // Anything the system tried to tell you since yesterday, in the one mail we
   // know arrives. A message listed as "kom ikke frem" was refused by the mail
   // provider — its text is here, so nothing is lost either way.
+  // What the replies were, not just how many — the number alone said the
+  // campaign was working while every reply was a no.
+  const { replyMix } = await import("./reply-mix");
+  const { mix, total: mixTotal } = await replyMix(now).catch(() => ({ mix: [] as [string, number][], total: 0 }));
+  const LABEL: Record<string, string> = { interested: "interesserede", "not-now": "ikke nu", "not-interested": "nej tak", unsubscribe: "frameldt", "wrong-target": "forkert målgruppe", other: "andet" };
+  const mixLines = mixTotal
+    ? [`SVARENE DENNE MÅNED (${mixTotal} i alt)`, ...mix.map(([k, n]) => `${LABEL[k] ?? k}: ${n}`), ""]
+    : [];
   const { ownerMessagesSince } = await import("./founding-offer");
   const msgs = await ownerMessagesSince(new Date(now.getTime() - 26 * 3_600_000)).catch(() => []);
   const messageLines = msgs.length
@@ -157,7 +165,7 @@ export async function runDailySalesDigest(now = new Date(), force = false) {
   if (mu && mu.monthlyLimit) mailLines.push(`Resend: ${mu.month} af ${mu.monthlyLimit} mails brugt denne måned${mu.dailyLimit ? `, ${mu.today} af ${mu.dailyLimit} i dag` : ""}`);
   const errs = await (await import("./error-log")).errorSummary(now.getTime()).catch(() => []);
   const errLines = errs.length ? ["SERVERFEJL (sidste døgn, til Claude)", ...errs.map(([m, n]) => `${n}× ${m}`), ""] : [];
-  const body = ["Godmorgen Magnus,", "", ...club.lines, "", ...coach.lines, "", ...(segments ? [...segments.lines, ""] : []), ...(messageLines.length ? [...messageLines, ""] : []), ...mailLines, ...(mailLines.length ? [""] : []), ...errLines, "Detaljer: https://racketbuddy.app/superadmin/salg · Mails: https://racketbuddy.app/superadmin/mails"].join("\n");
+  const body = ["Godmorgen Magnus,", "", ...club.lines, "", ...coach.lines, "", ...(segments ? [...segments.lines, ""] : []), ...mixLines, ...(messageLines.length ? [...messageLines, ""] : []), ...mailLines, ...(mailLines.length ? [""] : []), ...errLines, "Detaljer: https://racketbuddy.app/superadmin/salg · Mails: https://racketbuddy.app/superadmin/mails"].join("\n");
   const subject = `RacketBuddy salg: ${club.contactedToday} klubber + ${coach.contactedToday} trænere kontaktet, ${club.newToday + coach.newToday} nye på listen`;
   let ok = false;
   for (const to of recipients) ok = (await sendMail({ to, subject, body })) || ok;

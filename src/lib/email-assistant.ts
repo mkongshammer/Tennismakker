@@ -319,6 +319,8 @@ async function handleOwnerInboxSalesReply(mail: ReceivedMail, m: { id: string; f
   } else if (d.interest === "not_interested") {
     await (await import("./sales-noes")).recordSoftNo(m.addr, "", new Date().toISOString()).catch(() => null);
   }
+  // File what this reply was, so the morning mail can show the mix.
+  void (await import("./reply-mix")).recordReply(d).catch(() => {});
   if (d.action === "escalate" || (d.action === "reply" && !sent)) await escalate("sales", { from: m.from, subject: m.subject, text: m.text }, d, sent);
   else await copyToOwner({ from: m.from, subject: m.subject, text: m.text }, d, sent);
   await writeLog(m.id, { ...m.base, channel: "sales", action: d.action, interest: d.interest, category: d.category, summary: d.summary, reply: d.reply, sent });

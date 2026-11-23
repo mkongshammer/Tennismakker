@@ -39,7 +39,11 @@ test("mail 1 har hele listen over hvad klubben får, prisen og en lille afslutni
   assert.ok(first.includes("$50 a month"), "prisen mangler");
   assert.ok(first.includes("first 25 clubs"), "founding-tilbuddet mangler");
   assert.ok(first.includes("10% of lessons"), "trænerkommissionen skal stå der, så den ikke kommer som en overraskelse");
-  assert.ok(/Would the free club page be useful to start with\?/.test(first), "afslutningen skal være det lille spørgsmål");
+  // Afslutningen skal være noget klubben kan svare på i én linje — 27 svar
+  // uden en eneste anmodning viste, at "ville det være nyttigt?" ikke er det.
+  assert.ok(/reply with two courts and the hours/.test(first), "afslutningen skal bede om noget konkret");
+  assert.ok(/switch it on this week/.test(first), "og den skal sige hvornår det sker");
+  assert.ok(!/Would the free club page be useful/.test(first), "det gamle, vage spørgsmål må ikke være tilbage");
   // No commission on the club's own money, said plainly.
   assert.ok(first.includes("no commission on court bookings"));
 });

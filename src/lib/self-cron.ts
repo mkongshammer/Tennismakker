@@ -79,6 +79,8 @@ export async function runJobOnce(job: CronJob) {
     void scanClubSystemsOnce().then((r) => { if (!("done" in r)) console.log("[club-system-scan]", JSON.stringify(r)); }).catch((e) => console.error("[club-system-scan]", e));
     const { setupNoSystemCampaignOnce } = await import("./oneoff-nosystem-setup");
     void setupNoSystemCampaignOnce().then((r) => { if (!("done" in r)) console.log("[nosystem-setup]", JSON.stringify(r)); }).catch((e) => console.error("[nosystem-setup]", e));
+    const { rewriteNoSystemAskOnce } = await import("./oneoff-nosystem-ask");
+    void rewriteNoSystemAskOnce().then((r) => { if (!("done" in r)) console.log("[nosystem-ask]", JSON.stringify(r)); }).catch((e) => console.error("[nosystem-ask]", e));
     const { scheduleJanuaryCheckInsOnce } = await import("./oneoff-january-checkins");
     void scheduleJanuaryCheckInsOnce().then((r) => { if (!("done" in r)) console.log("[january-checkins]", JSON.stringify(r)); }).catch((e) => console.error("[january-checkins]", e));
     const { pruneNoSystemCampaignOnce } = await import("./oneoff-nosystem-prune");

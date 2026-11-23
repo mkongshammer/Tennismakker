@@ -61,7 +61,7 @@ One price for all of it. No setup fee, no contract, no per-member fee, no commis
 
 Your members get the app as part of it: book a court in a few taps, join the waitlist when it's full, find other players at their level and chat to set up a game, book a lesson with one of your coaches, and sign up for clinics, leagues and tournaments.
 
-Would the free club page be useful to start with?
+If you want the free part, reply with two courts and the hours you'd open — "two hard courts, weekdays 9 to 3" is enough — and I'll switch it on this week. Nothing else at the club changes.
 
 Magnus
 RacketBuddy
@@ -81,7 +81,7 @@ The clubs we talk to that still take bookings by phone tend to say the same two 
 
 {{clubPage}}
 
-Worth ten minutes?
+Two courts and the hours is all I need to switch it on — one line back and it's live this week.
 
 Magnus
 
@@ -92,7 +92,7 @@ ${FOOT}`,
     subject: "",
     body: `Hi {{firstName}},
 
-I'll leave it here. The club's page stays up either way: {{clubPage}}.
+I'll leave it here. The club's page stays up either way: {{clubPage}}. If you ever want guest bookings switched on, two courts and the hours is all it takes.
 
 If online booking ever moves up the list, everything — court booking, members and dues, events, your coaches' lessons, front desk, staff and a club website — is $50 a month for our first 25 clubs, locked in for life. I'm one reply away.
 

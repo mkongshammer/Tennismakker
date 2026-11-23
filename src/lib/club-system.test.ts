@@ -71,3 +71,14 @@ test("rækker der ikke er klubber bliver sorteret fra", () => {
   assert.equal(notAClub("Raintree Swim & Racquet Club"), false);
   assert.equal(notAClub("Sutter Lawn Tennis Club"), false);
 });
+
+test("målgrupper der ikke kan købe, ryger ud", () => {
+  // Begge kom tilbage i svarene: en parks and rec-afdeling og en 501c3.
+  assert.equal(notAClub("Arlington Tennis Center Parks and Recreation"), true);
+  assert.equal(notAClub("Urban Racquet Sports Foundation"), true);
+  assert.equal(notAClub("City of Boulder Tennis Courts"), true);
+  assert.equal(notAClub("YMCA of Greater Boston"), true);
+  // Og rigtige klubber bliver stående.
+  assert.equal(notAClub("Newton Squash & Tennis Club"), false);
+  assert.equal(notAClub("Bow Brook Tennis Club"), false);
+});

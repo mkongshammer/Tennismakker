@@ -221,8 +221,19 @@ export function hasMemberLogin(html: string) {
  */
 const NOT_A_CLUB = /\b(construction|resurfacing|sealcoating|paving|contracting|condominium|homeowners?\s*association|property\s*owners|\bHOA\b|realty|real\s*estate|supply|equipment|apparel|stringing)\b/i;
 
+/**
+ * Places that answer, but cannot buy. Both came back in the replies: Arlington
+ * Tennis Center wrote "we are a parks and rec", and Urban Racquet Sports
+ * Foundation wrote that as a 501c3 they "can't afford any additional
+ * expenses". A town department buys through procurement, not a card, and a
+ * charity's answer to $50 a month is the same every time. Writing to them
+ * spends a send and earns a no we can already predict.
+ */
+const CANNOT_BUY = /\b(parks?\s*(and|&)\s*rec(reation)?|parks?\s*department|recreation\s*department|city\s*of|town\s*of|township|county\s*of|municipal|public\s*works|school\s*district|YMCA|YWCA|foundation|charitable|501\s*\(?c\)?\s*\(?3\)?)\b/i;
+
 export function notAClub(name: string) {
-  return NOT_A_CLUB.test(String(name ?? ""));
+  const n = String(name ?? "");
+  return NOT_A_CLUB.test(n) || CANNOT_BUY.test(n);
 }
 
 /** True for the clubs that get the new first e-mail: nothing online, or a calendar only. */
