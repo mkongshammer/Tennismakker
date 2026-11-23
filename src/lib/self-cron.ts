@@ -79,6 +79,8 @@ export async function runJobOnce(job: CronJob) {
     void scanClubSystemsOnce().then((r) => { if (!("done" in r)) console.log("[club-system-scan]", JSON.stringify(r)); }).catch((e) => console.error("[club-system-scan]", e));
     const { setupNoSystemCampaignOnce } = await import("./oneoff-nosystem-setup");
     void setupNoSystemCampaignOnce().then((r) => { if (!("done" in r)) console.log("[nosystem-setup]", JSON.stringify(r)); }).catch((e) => console.error("[nosystem-setup]", e));
+    const { scheduleJanuaryCheckInsOnce } = await import("./oneoff-january-checkins");
+    void scheduleJanuaryCheckInsOnce().then((r) => { if (!("done" in r)) console.log("[january-checkins]", JSON.stringify(r)); }).catch((e) => console.error("[january-checkins]", e));
     const { pruneNoSystemCampaignOnce } = await import("./oneoff-nosystem-prune");
     void pruneNoSystemCampaignOnce().then((r) => { if (!("done" in r)) console.log("[nosystem-prune]", JSON.stringify(r)); }).catch((e) => console.error("[nosystem-prune]", e));
     // Leads into their campaign every minute, instead of only at the end of a
