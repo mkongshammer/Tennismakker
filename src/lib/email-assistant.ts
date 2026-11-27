@@ -293,6 +293,13 @@ async function handleOwnerInboxSalesReply(mail: ReceivedMail, m: { id: string; f
   try { d = await decide("sales", { from: m.from, subject: m.subject, text: m.text, context: await leadContext(m.addr) }); }
   catch (e) { d = { action: "escalate", interest: "other", category: "ai-error", summary: `AI'en fejlede (${e instanceof Error ? e.message : e}).`, reply: "" }; }
   d = await applySetup(m.addr, d).catch(() => d);
+  // If the assistant could not read the reply — no credits, daily cap, an
+  // outage — read it plainly instead. An opt-out must not wait for an API.
+  if (d.category === "ai-error" || d.category === "daily-cap") {
+    const { plainReading } = await import("./reply-fallback");
+    const plain = plainReading(m.text);
+    if (plain.interest !== "other") d = { ...d, interest: plain.interest, summary: `${d.summary} Læst uden AI: ${plain.why}.${plain.notNow ? " (ikke nu)" : ""}` };
+  }
   if (d.action !== "ignore" && !(await underSenderLimit(m.addr))) d = { ...d, action: "escalate", summary: `${d.summary} (Mange svar i samme tråd, så AI'en stopper her.)`, reply: "" };
   let sent = false;
   if (d.action !== "ignore" && d.reply.trim()) {
